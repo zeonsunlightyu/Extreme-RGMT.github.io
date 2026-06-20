@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Extreme-RGMT: Continual Learning of Extreme Dynamic Skills for Robust Generalist Humanoid Control</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/teaser.jpg" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fafafa; --card:#ffffff; --muted:#5b6673; --text:#0f172a;
+      --brand:#0ea5e9; --accent:#f59e0b; --border:rgba(15,23,42,.10);
+      --ring:0 0 0 3px rgba(14,165,233,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{
+      margin:0; padding:0; background:var(--bg); color:var(--text);
+      font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    a{color:var(--brand); text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* ====== 方案A：加宽与留白优化 ====== */
+    .container{max-width:1280px; margin:0 auto; padding:24px}          /* 1100 -> 1280 */
+    
+
+
+    header.hero{display:flex; flex-direction:column; gap:24px; align-items:center; text-align:center; padding:48px 0}
+    .title{font-size:clamp(32px, 5vw, 64px); line-height:1.05; font-weight:800; letter-spacing:.2px}  /* 上限 64px */
+    .subtitle{font-size:clamp(16px,2vw,22px); color:var(--muted)}
+    .authors{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; font-size:15px}
+    .aff{font-size:13px; color:var(--muted); margin-top:-6px}
+    .badges{display:flex; flex-wrap:wrap; gap:10px; justify-content:center}
+
+    .btn{
+      display:inline-flex; align-items:center; gap:8px;
+      background:#e8f6fd; color:#05537a; border:1px solid #bfe7fa;
+      padding:10px 14px; border-radius:12px; font-weight:600
+    }
+    .btn.secondary{background:#eef2ff; color:#3730a3; border-color:#c7d2fe}
+    .btn:hover{box-shadow:var(--ring)}
+
+    .section{margin:32px 0}
+    h2{font-size:26px; margin:8px 0 12px}
+    p{color:#1f2937; line-height:1.65}
+
+    .section h2{
+      text-align: center;
+      font-size: 42px;      /* 想更大就调这里 */
+      font-weight: 700;
+      margin: 0 0 18px 0;
+    }
+
+    .section h2{
+      text-align: center;
+      font-size: 32px;      /* 想更大就调这里 */
+      font-weight: 700;
+      margin: 0 0 18px 0;
+    }
+
+
+    .logos{
+      display:flex;
+      gap:200px;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .logo-item{
+      position:relative;
+      display:inline-block;
+    }
+
+    .logo-item img{
+      height:200px;   /* 你可以调大小 */
+      width:auto;
+      display:block;
+    }
+
+    .aff-num{
+      position:absolute;
+      top:-10px;
+      right:-10px;
+      font-size:16px;
+      font-weight:700;
+      color:#0f172a;
+      background:#fff;
+      border:1px solid rgba(15,23,42,.15);
+      border-radius:999px;
+      padding:2px 8px;
+      line-height:1;
+    }
+
+
+    .abstract-card{
+    
+      margin: 0 auto;     /* 居中 */
+    }
+
+    /* 标题居中（你已经给 .section h2 居中了，但这里更稳） */
+    .section-title{
+      justify-content: center;  /* 因为它是 flex */
+      text-align: center;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px; padding:16px;                            /* 18px -> 16px */
+      box-shadow:0 1px 2px rgba(0,0,0,.04)
+    }
+    .card.flush{padding:0}
+
+    .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:14px} /* gap 16 -> 14 */
+    .grid.tight{gap:10px}
+
+    .thumb{aspect-ratio:16/9; background:#f3f4f6; object-fit:cover}
+
+    .pill{
+      display:inline-block; background:rgba(14,165,233,.10); color:#0369a1;
+      border:1px solid rgba(14,165,233,.25); padding:3px 9px; border-radius:999px;
+      font-size:12px; font-weight:600
+    }
+    .kpi{display:flex; gap:16px; flex-wrap:wrap}
+    .kpi .item{
+      background:#f0f9ff; border:1px solid rgba(14,165,233,.25);
+      padding:10px 14px; border-radius:12px; color:#0c4a6e; font-weight:600
+    }
+    .paper{
+      white-space:pre-wrap; background:#f7f7fb; border-radius:12px; padding:14px;
+      border:1px solid var(--border);
+      font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      color:#334155
+    }
+    footer{opacity:.85; text-align:center; padding:32px 0; color:#6b7280}
+
+    .cols-2{grid-column:span 12}
+    @media (min-width:900px){.cols-2{grid-column:span 6}}
+    .figure{display:flex; flex-direction:column; gap:8px}
+    .cap{color:#64748b; font-size:14px}
+    .split{display:grid; grid-template-columns:1fr; gap:14px}
+    @media(min-width:960px){.split{grid-template-columns:1.2fr .8fr}}
+    .mini-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+    @media(max-width:700px){.mini-grid{grid-template-columns:1fr}}
+
+    /* ---- Abstract ---- */
+    .section-title{display:flex; align-items:center; gap:10px; font-size:24px; font-weight:800; margin:0 0 10px}
+    .section-title .pin{font-size:22px}
+    .abstract-card{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; box-shadow:0 1px 2px rgba(0,0,0,.04)}
+    .abstract-text{color:#1f2937; line-height:1.75; font-size:16px; text-align:justify; hyphens:auto}
+
+    /* ---- Method figure ---- */
+    .method-figure { padding: 0; }          /* 可选：去掉卡片内边距，让图更大 */
+    .method-placeholder{
+      min-height:420px;
+    }
+
+    /* ---- Motion sections ---- */
+    .motion-sections{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:36px;
+    }
+    .motion-section{
+      padding:26px;
+      border-top:4px solid var(--brand);
+    }
+    .motion-section.low{border-top-color:var(--accent)}
+    .motion-section.failure{border-top-color:#ef4444}
+    .motion-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:22px;
+    }
+    .motion-header h2{
+      margin:0;
+      text-align:left;
+    }
+    .motion-count{
+      flex:0 0 auto;
+      padding:6px 12px;
+      border-radius:999px;
+      background:rgba(14,165,233,.10);
+      color:#0369a1;
+      font-size:13px;
+      font-weight:700;
+    }
+    .motion-section.low .motion-count{
+      background:rgba(245,158,11,.12);
+      color:#a16207;
+    }
+    .motion-section.failure .motion-count{
+      background:rgba(239,68,68,.10);
+      color:#b91c1c;
+    }
+    .video-grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:20px;
+    }
+    .video-card{
+      overflow:hidden;
+      border:1px solid var(--border);
+      border-radius:14px;
+      background:#fff;
+      box-shadow:0 5px 18px rgba(15,23,42,.06);
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .video-card:hover{
+      transform:translateY(-2px);
+      box-shadow:0 10px 26px rgba(15,23,42,.10);
+    }
+    .video-card video{
+      width:100%;
+      aspect-ratio:16 / 9;
+      display:block;
+      object-fit:contain;
+      background:#0f172a;
+    }
+    .video-caption{
+      margin:0;
+      padding:13px 15px 15px;
+      color:#334155;
+      font-size:14px;
+      font-weight:600;
+      line-height:1.45;
+      overflow-wrap:anywhere;
+    }
+    @media(max-width:760px){
+      .motion-section{padding:18px}
+      .motion-header{align-items:flex-start}
+      .motion-header h2{font-size:26px}
+      .video-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:430px){
+      .motion-header{
+        flex-direction:column;
+        gap:8px;
+      }
+    }
+   .authors{
+      justify-content:center;
+      font-size: 25px;        /* 作者整体字号：18/20/22 自己调 */
+      gap: 12px 22px;
+      margin-top: 14px;
+    }
+
+    .author{
+      color: #0ea5e9;         /* 蓝色（你主题色 brand） */
+      font-weight: 600;
+    }
+
+    .author sup{ 
+      font-size: 12px; 
+      color: #0ea5e9; 
+    }
+    .author .note{ color:#0ea5e9; font-weight:800; }
+
+    .author-notes{
+      margin-top:8px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .note{ font-weight:800; margin-left:2px; }
+
+
+
+    .aff{
+      margin-top:6px;
+      font-size:14px;
+      color:var(--muted);
+      text-align:center;
+    }
+    .footnote{
+      margin-top:8px;
+      font-size:13px;
+      color:var(--muted);
+      text-align:center;
+    }
+    .sep{ margin:0 8px; opacity:.6; }
+     /* ===== 顶部链接按钮（深色胶囊） ===== */
+    .badges{
+      display:flex;
+      flex-wrap:wrap;
+      gap:20px;
+      justify-content:center;
+      margin-top:16px;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:20px;
+      padding:10px 16px;
+      border-radius:999px;
+      background:#2b2b2b;
+      color:#fff;
+      font-weight:700;
+      font-size:16px;
+      border:1px solid rgba(255,255,255,.18);
+      text-decoration:none;
+      line-height:1;
+    }
+
+    .badge:hover{
+      text-decoration:none;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0,0,0,.12);
+    }
+
+    .badge .icon{
+      width:18px;
+      height:18px;
+      display:inline-block;
+    }
+
+    /* ===== Refined project-page layout ===== */
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --muted:#64748b;
+      --text:#0f172a;
+      --brand:#0284c7;
+      --accent:#d97706;
+      --border:rgba(15,23,42,.09);
+      --shadow:0 18px 48px rgba(15,23,42,.07);
+    }
+    html{scroll-behavior:smooth}
+    body{
+      min-height:100vh;
+      overflow-x:hidden;
+      background:
+        radial-gradient(circle at 50% 0, rgba(14,165,233,.08), transparent 34rem),
+        var(--bg);
+    }
+    .container{
+      width:min(100%, 1240px);
+      max-width:none;
+      padding:0 30px;
+    }
+    header.hero{
+      width:100%;
+      min-width:0;
+      gap:22px;
+      padding:76px 20px 62px;
+    }
+    header.hero > *{max-width:100%}
+    .pill{
+      padding:7px 13px;
+      border-color:rgba(2,132,199,.18);
+      background:rgba(2,132,199,.08);
+      color:#0369a1;
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+    .title{
+      width:100%;
+      max-width:1100px;
+      font-size:clamp(38px, 5.2vw, 66px);
+      line-height:1.08;
+      letter-spacing:-.045em;
+      text-wrap:balance;
+    }
+    .authors{
+      width:100%;
+      max-width:1040px;
+      gap:12px 25px;
+      margin-top:5px;
+      font-size:19px;
+      line-height:1.5;
+    }
+    .author{color:#0369a1}
+    .author sup{
+      position:relative;
+      top:-.15em;
+      margin-left:2px;
+      font-size:10px;
+    }
+    .author-notes{
+      margin-top:-8px;
+      font-size:13px;
+    }
+    .logos{
+      width:100%;
+      gap:48px;
+      margin-top:8px;
+    }
+    .logo-item{
+      min-width:190px;
+      height:86px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:12px 28px;
+      border:1px solid var(--border);
+      border-radius:16px;
+      background:rgba(255,255,255,.82);
+      box-shadow:0 8px 24px rgba(15,23,42,.04);
+    }
+    .logo-item img{
+      width:auto;
+      max-width:210px;
+      height:auto;
+      max-height:58px;
+      object-fit:contain;
+    }
+    .aff-num{
+      top:7px;
+      right:8px;
+      padding:3px 7px;
+      border:0;
+      background:#eef6fb;
+      color:#0369a1;
+      font-size:11px;
+    }
+    .badges{
+      gap:12px;
+      margin-top:5px;
+    }
+    .badge{
+      gap:9px;
+      padding:11px 18px;
+      border:0;
+      background:#0f172a;
+      font-size:14px;
+      box-shadow:0 8px 20px rgba(15,23,42,.12);
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .badge:hover{
+      transform:translateY(-2px);
+      box-shadow:0 12px 26px rgba(15,23,42,.17);
+    }
+    .section{
+      margin:0 0 76px;
+      scroll-margin-top:24px;
+    }
+    .section > h2,
+    .section h2{
+      margin:0 0 24px;
+      color:var(--text);
+      font-size:clamp(28px, 3vw, 38px);
+      line-height:1.2;
+      letter-spacing:-.025em;
+    }
+    .card,
+    .abstract-card{
+      border-color:var(--border);
+      border-radius:22px;
+      box-shadow:var(--shadow);
+    }
+    .abstract-card{
+      max-width:1100px;
+      padding:38px 44px 40px;
+    }
+    .section-title{
+      justify-content:flex-start;
+      text-align:left;
+      font-size:clamp(28px, 3vw, 38px) !important;
+    }
+    .abstract-text{
+      margin:0;
+      color:#334155;
+      font-size:16.5px;
+      line-height:1.85;
+      text-align:left;
+      text-wrap:pretty;
+    }
+    .method-figure{
+      overflow:hidden;
+      padding:0;
+    }
+    .method-placeholder{
+      min-height:380px;
+      background:
+        linear-gradient(135deg, rgba(248,250,252,.7), rgba(255,255,255,.95));
+    }
+    .motion-sections{gap:48px}
+    .motion-section{
+      padding:32px;
+      border-top-width:5px;
+      border-radius:24px;
+    }
+    .motion-header{
+      margin-bottom:26px;
+      padding:0 2px;
+    }
+    .motion-header h2{
+      margin:0;
+      font-size:clamp(27px, 3vw, 36px);
+    }
+    .motion-count{
+      padding:7px 13px;
+      font-size:12px;
+      letter-spacing:.02em;
+    }
+    .video-grid{gap:24px}
+    .video-card{
+      border-radius:17px;
+      box-shadow:0 8px 26px rgba(15,23,42,.07);
+    }
+    .video-card:hover{
+      transform:translateY(-3px);
+      box-shadow:0 15px 34px rgba(15,23,42,.12);
+    }
+    .video-card video{
+      aspect-ratio:16 / 9;
+      background:#111827;
+    }
+    .video-caption{
+      padding:14px 16px 16px;
+      color:#475569;
+      font-size:14px;
+      font-weight:650;
+      text-align:center;
+      letter-spacing:.01em;
+    }
+    .video-card:last-child:nth-child(odd){
+      grid-column:1 / -1;
+      width:calc(50% - 12px);
+      justify-self:center;
+    }
+    #bibtex{
+      max-width:1100px;
+      margin-right:auto;
+      margin-left:auto;
+    }
+    .paper{
+      overflow-x:auto;
+      margin:0;
+      padding:24px 28px;
+      border-radius:18px;
+      background:#f8fafc;
+      font-size:14px;
+      line-height:1.65;
+      box-shadow:0 12px 34px rgba(15,23,42,.05);
+    }
+    footer{
+      padding:0 0 42px;
+      font-size:13px;
+    }
+    @media(max-width:800px){
+      .container{padding:0 18px}
+      header.hero{padding:54px 4px 48px}
+      .title{letter-spacing:-.035em}
+      .authors{font-size:17px; gap:9px 18px}
+      .logos{gap:14px}
+      .logo-item{
+        min-width:150px;
+        height:72px;
+        padding:10px 20px;
+      }
+      .logo-item img{max-width:160px; max-height:48px}
+      .section{margin-bottom:54px}
+      .abstract-card{padding:28px 25px 30px}
+      .method-placeholder{min-height:270px}
+      .motion-section{padding:20px}
+      .video-grid{grid-template-columns:1fr; gap:18px}
+      .video-card:last-child:nth-child(odd){
+        grid-column:auto;
+        width:100%;
+      }
+    }
+    @media(max-width:480px){
+      .container{padding:0 13px}
+      header.hero{padding-top:42px}
+      .title{
+        width:100%;
+        font-size:30px;
+        line-height:1.12;
+        letter-spacing:-.03em;
+        text-wrap:pretty;
+      }
+      .authors{
+        width:100%;
+        gap:8px 14px;
+        font-size:16px;
+      }
+      .author-notes{
+        display:flex;
+        flex-direction:column;
+        gap:4px;
+      }
+      .author-notes .sep{display:none}
+      .logos{width:100%}
+      .logo-item{
+        flex:0 0 100%;
+        width:100%;
+      }
+      .motion-header{
+        flex-direction:row;
+        align-items:center;
+      }
+      .motion-header h2{font-size:25px}
+      .motion-section{padding:16px}
+      .paper{padding:19px; font-size:12px}
+    }
+
+  </style>
+</head>
+
+<body>
+    <div class="container">
+      <header class="hero">
+    <div class="pill">Project Page</div>
+    <div class="title">Extreme-RGMT: Continual Learning of Extreme Dynamic Skills for Robust Generalist Humanoid Control</div>
+
+    <div class="authors">
+    <span class="author">Yubiao Ma<sup>1</sup><span class="note">†</span></span>
+    <span class="author">Han Yu<sup>2</sup><span class="note">†</span><span class="note">‡</span></span>
+    <span class="author">Changtai Lv<sup>2</sup></span>
+    <span class="author">Zhengquan Mao<sup>3</sup></span>
+    <span class="author">Boyang Xing<sup>2</sup><span class="note">‡</span></span>
+    <span class="author">Xuemei Ren<sup>1</sup></span>
+    <span class="author">Dongdong Zheng<sup>1,2</sup></span>
+  </div>
+
+
+    <!-- <div class="aff">
+      <span><sup>1</sup> Beijing Institute of Technology</span>
+      <span class="sep">·</span>
+      <span><sup>2</sup> OpenLoong</span>
+    </div> -->
+
+    <div class="author-notes">
+    <span><span class="note">†</span> Co-first authors</span>
+    <span class="sep">·</span>
+    <span><span class="note">‡</span> Project leader</span>
+  </div>
+
+
+
+    <div class="logos">
+    <div class="logo-item">
+      <img src="assets/bit.png" alt="BIT logo">
+      <span class="aff-num">1</span>
+    </div>
+
+    <div class="logo-item">
+      <img src="assets/rxjqr_highres.jpg" alt="RXJQR logo">
+      <span class="aff-num">2</span>
+    </div>
+  </div>
+
+    <div class="badges">
+    <!-- Paper：先用网站链接占位，之后改成你的PDF地址，比如 assets/paper.pdf  -->
+    <!-- <a class="badge" href="https://zeonsunlightyu.github.io/RGMT.github.io/" target="_blank" rel="noopener">
+      <span class="icon">📄</span> Paper
+    </a> -->
+
+    <!-- arXiv：先用网站链接占位，之后改成 arxiv 链接 -->
+    <a class="badge" href="https://arxiv.org/abs/2601.23080" target="_blank" rel="noopener">
+      <span class="icon">🧾</span> arXiv
+    </a>
+
+  </div>
+
+  </header>
+
+    <!-- ============== Abstract ============== -->
+    <section class="section">
+      <div class="abstract-card">
+        <h2 class="section-title">Abstract</h2>
+        <p class="abstract-text">
+          Humans can progressively acquire extreme dynamic motor skills while preserving reliable everyday motor abilities. In contrast, existing humanoid controllers still face a trade-off between generalist and specialist capabilities: generalist motion tracking policies can cover diverse common behaviors but often fail on rare and highly dynamic motions, whereas specialized fine-tuning for difficult skills may degrade previously mastered behaviors and cause catastrophic forgetting. We introduce Extreme-RGMT, a continual learning framework for acquiring extreme dynamic skills in robust generalist humanoid control. The framework follows a two-stage training paradigm: it first learns a generalist motion tracking policy from diverse motion data to establish stable fundamental motor competence and broad motion coverage, and then continually extends the policy toward extreme dynamic skills. To balance new skill acquisition with existing capability preservation, we design an asymmetric skill acquisition and capability consolidation mechanism that reinforces under-mastered difficult dynamic segments while constraining policy drift over mastered motion distributions. Furthermore, to address the rarity, frequent failures, and insufficient effective learning signals of extreme dynamic skills, we introduce difficulty-aware sampling and near-success trajectory replay, enabling training to adaptively focus on high-difficulty regions and better exploit near-success trajectory experiences. Experiments show that Extreme-RGMT maintains broad generalist motion tracking ability while continually acquiring specialist-level extreme dynamic behaviors.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============== Method Section ============== -->
+    <!--
+    <section class="section" id="method">
+      <h2>Training Method</h2>
+      <div class="card method-figure method-placeholder" aria-label="Training method figure placeholder"></div>
+    </section>
+    -->
+
+
+    <!-- ============== Motion Categories ============== -->
+    <section class="section motion-sections" id="motion-categories">
+      <div class="card motion-section high" id="high-dynamic-motion">
+        <div class="motion-header">
+          <h2>High Dynamic Motion</h2>
+          <span class="motion-count">20 Videos</span>
+        </div>
+        <div class="video-grid">
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/侧后空翻-高质量-版本1.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">High Dynamic Motion 01</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/空中踢腿-高质量-版本1.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">High Dynamic Motion 02</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/短助跑侧空翻-高质量-版本1.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">High Dynamic Motion 03</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/韦伯斯特-高质量-版本2.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">High Dynamic Motion 04</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/后空翻-英雄落地-高质量-版本1.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">High Dynamic Motion 05</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/空中踢腿-高质量-版本2.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">High Dynamic Motion 06</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/空中转体-高质量-版本1.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">High Dynamic Motion 07</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/韦伯斯特-高质量-遮挡-版本1.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">High Dynamic Motion 08</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/侧空翻-高质量-版本1.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">High Dynamic Motion 09</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/空中踢腿-高质量-版本3.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">High Dynamic Motion 10</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/后空翻-英雄落地-高质量-版本2.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">High Dynamic Motion 11</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/空中踢腿-高质量-版本4.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">High Dynamic Motion 12</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/后空翻-高质量-版本2.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">High Dynamic Motion 13</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/短助跑侧空翻-高质量-版本2.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">High Dynamic Motion 14</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/后空翻-高质量-版本3.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">High Dynamic Motion 15</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/空中转体-中低质量-版本1.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">High Dynamic Motion 16</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/空中踢腿-低质量-版本1.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">High Dynamic Motion 17</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/侧空翻-中低质量-版本1.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">High Dynamic Motion 18</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/韦伯斯特-低质量-版本1.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">High Dynamic Motion 19</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/空中踢腿-低质量-版本2.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">High Dynamic Motion 20</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="card motion-section low" id="low-dynamic-motion">
+        <div class="motion-header">
+          <h2>Low Dynamic Motion</h2>
+          <span class="motion-count">6 Videos</span>
+        </div>
+        <div class="video-grid">
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/侧手翻-高质量-版本1.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">Low Dynamic Motion 01</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/武术-高质量-版本1.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">Low Dynamic Motion 02</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/武术-高质量-版本3.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">Low Dynamic Motion 03</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/武术-高质量-版本5.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">Low Dynamic Motion 04</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/侧手翻-中低质量-版本1.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">Low Dynamic Motion 05</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/武术-低质量-版本1.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">Low Dynamic Motion 06</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="card motion-section failure" id="failed-motion">
+        <div class="motion-header">
+          <h2>Failed Motion</h2>
+          <span class="motion-count">3 Videos</span>
+        </div>
+        <div class="video-grid">
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/后空翻-失败.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">Failed Motion 01</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/空中踢腿-失败.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">Failed Motion 02</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/空中转体-失败.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">Failed Motion 03</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bibtex">
+    <h2>BibTeX</h2>
+    <pre class="paper"><code>@article{rgmt2026,
+    title   = {Extreme-RGMT: Continual Learning of Extreme Dynamic Skills for Robust Generalist Humanoid Control},
+    author  = {Yubiao Ma and Han Yu and Changtai Lv and Zhengquan Mao and Boyang Xing and Xuemei Ren and Dongdong Zheng},
+    journal = {arXiv:},
+    year    = {2026}
+  }</code></pre>
+  </section>
+
+
+    <footer>
+      © 2026 Extreme-RGMT
+    </footer>
+  </div>
+</body>
+</html>
