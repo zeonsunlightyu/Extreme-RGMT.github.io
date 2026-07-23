@@ -653,16 +653,9 @@
   </div>
 
     <div class="badges">
-    <!-- Paper：先用网站链接占位，之后改成你的PDF地址，比如 assets/paper.pdf  -->
-    <!-- <a class="badge" href="https://zeonsunlightyu.github.io/RGMT.github.io/" target="_blank" rel="noopener">
-      <span class="icon">📄</span> Paper
-    </a> -->
-
-    <!-- arXiv：链接公布后恢复
-    <a class="badge" href="https://arxiv.org/abs/2601.23080" target="_blank" rel="noopener">
+    <a class="badge" href="https://arxiv.org/pdf/2607.20110" target="_blank" rel="noopener">
       <span class="icon">🧾</span> arXiv
     </a>
-    -->
 
   </div>
 
@@ -673,7 +666,31 @@
       <div class="abstract-card">
         <h2 class="section-title">Abstract</h2>
         <p class="abstract-text">
-          Humans can progressively acquire extreme dynamic motor skills while preserving reliable everyday motor abilities. In contrast, existing humanoid controllers still face a trade-off between generalist and specialist capabilities: generalist motion tracking policies can cover diverse common behaviors but often fail on rare and highly dynamic motions, whereas specialized fine-tuning for difficult skills may degrade previously mastered behaviors and cause catastrophic forgetting. We introduce Extreme-RGMT, a continual learning framework for acquiring extreme dynamic skills in robust generalist humanoid control. The framework follows a two-stage training paradigm: it first learns a generalist motion tracking policy from diverse motion data to establish stable fundamental motor competence and broad motion coverage, and then continually extends the policy toward extreme dynamic skills. To balance new skill acquisition with existing capability preservation, we design an asymmetric skill acquisition and capability consolidation mechanism that reinforces under-mastered difficult dynamic segments while constraining policy drift over mastered motion distributions. Furthermore, to address the rarity, frequent failures, and insufficient effective learning signals of extreme dynamic skills, we introduce difficulty-aware sampling and near-success trajectory replay, enabling training to adaptively focus on high-difficulty regions and better exploit near-success trajectory experiences. Experiments show that Extreme-RGMT maintains broad generalist motion tracking ability while continually acquiring specialist-level extreme dynamic behaviors.
+          Humans can progressively acquire highly dynamic
+          motor skills while preserving reliable everyday motor abilities.
+          In contrast, existing humanoid controllers face a trade-off be-
+          tween generalist and specialist capabilities: generalist motion
+          tracking policies struggle to reliably execute rare highly dynamic
+          motions, whereas specialist training can degrade previously
+          acquired behaviors. We introduce Extreme-RGMT, a two-stage
+          continual learning framework for robust generalist humanoid
+          control. The method first learns a generalist motion-tracking
+          base policy from diverse multi-source motion data, then employs
+          an asymmetric skill acquisition and capability consolidation
+          mechanism to constrain policy drift on mastered motions while
+          emphasizing difficult dynamic segments. To address the scarcity
+          of highly dynamic motions, their high failure rates, and the
+          resulting shortage of informative samples, Extreme-RGMT com-
+          bines difficulty-aware sampling with advantage-prioritized tra-
+          jectory resampling to emphasize critical segments. Experiments
+          show that Extreme-RGMT achieves state-of-the-art generalist
+          whole-body motion-tracking performance, including substantially
+          improved completion of challenging highly dynamic motions.
+          The resulting controller directly executes diverse unseen highly
+          dynamic motions under fixed references and online inertial
+          motion-capture inputs, advancing generalist whole-body motion-
+          tracking controllers toward highly dynamic motor capabilities
+          at the human-expert level.
         </p>
       </div>
     </section>
@@ -821,44 +838,56 @@
       <div class="card motion-section low" id="low-dynamic-motion">
         <div class="motion-header">
           <h2>Low Dynamic Motion</h2>
-          <span class="motion-count">6 Videos</span>
+          <span class="motion-count">8 Videos</span>
         </div>
         <div class="video-grid">
           <article class="video-card">
             <video controls preload="metadata" playsinline>
-              <source src="assets/侧手翻-高质量-版本1.mp4" type="video/mp4">
+              <source src="assets/低动态合集.mp4" type="video/mp4">
             </video>
             <p class="video-caption">Low Dynamic Motion 01</p>
           </article>
           <article class="video-card">
             <video controls preload="metadata" playsinline>
-              <source src="assets/武术-高质量-版本1.mp4" type="video/mp4">
+              <source src="assets/低动态小哥.mp4" type="video/mp4">
             </video>
             <p class="video-caption">Low Dynamic Motion 02</p>
           </article>
           <article class="video-card">
             <video controls preload="metadata" playsinline>
-              <source src="assets/武术-高质量-版本3.mp4" type="video/mp4">
+              <source src="assets/侧手翻-高质量-版本1.mp4" type="video/mp4">
             </video>
             <p class="video-caption">Low Dynamic Motion 03</p>
           </article>
           <article class="video-card">
             <video controls preload="metadata" playsinline>
-              <source src="assets/武术-高质量-版本5.mp4" type="video/mp4">
+              <source src="assets/武术-高质量-版本1.mp4" type="video/mp4">
             </video>
             <p class="video-caption">Low Dynamic Motion 04</p>
           </article>
           <article class="video-card">
             <video controls preload="metadata" playsinline>
-              <source src="assets/侧手翻-中低质量-版本1.mp4" type="video/mp4">
+              <source src="assets/武术-高质量-版本3.mp4" type="video/mp4">
             </video>
             <p class="video-caption">Low Dynamic Motion 05</p>
           </article>
           <article class="video-card">
             <video controls preload="metadata" playsinline>
-              <source src="assets/武术-低质量-版本1.mp4" type="video/mp4">
+              <source src="assets/武术-高质量-版本5.mp4" type="video/mp4">
             </video>
             <p class="video-caption">Low Dynamic Motion 06</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/侧手翻-中低质量-版本1.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">Low Dynamic Motion 07</p>
+          </article>
+          <article class="video-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/武术-低质量-版本1.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">Low Dynamic Motion 08</p>
           </article>
         </div>
       </div>
